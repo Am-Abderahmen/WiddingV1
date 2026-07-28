@@ -1,0 +1,446 @@
+:root {
+  --blue: #075b9b;
+  --deep: #071526;
+  --gold: #d7b46a;
+  --cream: #fff8ea;
+  --ink: #102136;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--deep);
+  color: var(--cream);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Avenir Next", "Segoe UI", Tahoma, Arial, sans-serif;
+  background: radial-gradient(circle at 50% 0%, #236fa7 0, #071526 46%, #030912 100%);
+  overflow-x: hidden;
+}
+
+main {
+  height: 100vh;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+}
+
+.screen {
+  min-height: 100vh;
+  min-height: 100svh;
+  position: relative;
+  scroll-snap-align: start;
+  display: grid;
+  place-items: center;
+  padding: 7vh 22px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(255, 255, 255, .14), transparent 30%),
+    radial-gradient(circle at 86% 82%, rgba(215, 180, 106, .18), transparent 34%),
+    linear-gradient(160deg, rgba(5, 91, 155, .22), rgba(6, 21, 38, .88));
+  z-index: -2;
+}
+
+.door-screen {
+  padding: 0;
+  cursor: pointer;
+  background: #081828;
+}
+
+.door-stage {
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  position: relative;
+  perspective: 1200px;
+  background: url("assets/door.png") center / cover no-repeat;
+}
+
+.door-stage::after,
+.image-vignette {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(3, 9, 18, .12), rgba(3, 9, 18, .04) 38%, rgba(3, 9, 18, .62)),
+    radial-gradient(ellipse at center, transparent 32%, rgba(3, 9, 18, .54) 100%);
+  pointer-events: none;
+}
+
+.door-glow {
+  position: absolute;
+  inset: 18% 17% 9%;
+  border-radius: 48% 48% 6% 6%;
+  background: radial-gradient(circle at 50% 56%, rgba(255, 237, 184, .44), rgba(255, 237, 184, .06) 42%, transparent 70%);
+  opacity: 0;
+  transition: opacity 1600ms ease;
+}
+
+.door-leaf {
+  position: absolute;
+  top: 27%;
+  bottom: 9%;
+  width: 32%;
+  background: rgba(0, 64, 130, .18);
+  border-radius: 46% 46% 0 0;
+  transform-style: preserve-3d;
+  transition: transform 2200ms cubic-bezier(.2, .7, .1, 1), opacity 2200ms ease;
+}
+
+.door-leaf.left {
+  left: 18%;
+  transform-origin: left center;
+}
+
+.door-leaf.right {
+  right: 18%;
+  transform-origin: right center;
+}
+
+.opened .door-glow {
+  opacity: 1;
+}
+
+.opened .door-leaf.left {
+  transform: rotateY(-72deg);
+  opacity: .58;
+}
+
+.opened .door-leaf.right {
+  transform: rotateY(72deg);
+  opacity: .58;
+}
+
+.door-call {
+  border: 0;
+  position: absolute;
+  inset-inline: 0;
+  top: 44%;
+  margin: auto;
+  width: min(82vw, 420px);
+  background: transparent;
+  color: white;
+  text-shadow: 0 3px 18px rgba(0, 0, 0, .56);
+  z-index: 2;
+  cursor: pointer;
+}
+
+.door-call span {
+  display: block;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.1rem, 12vw, 4.6rem);
+  line-height: 1.18;
+}
+
+.image-screen {
+  padding: 0;
+}
+
+.image-screen img {
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.02);
+}
+
+.text-screen,
+.name-screen,
+.quote-screen,
+.date-screen,
+.countdown-screen,
+.time-screen,
+.venue-screen,
+.program-screen,
+.calendar-screen,
+.info-screen {
+  text-align: center;
+}
+
+.text-screen > *,
+.name-screen > *,
+.quote-screen > *,
+.date-screen > *,
+.countdown-screen > *,
+.time-screen > *,
+.venue-screen > *,
+.program-screen > *,
+.calendar-screen > *,
+.info-screen > * {
+  max-width: 760px;
+}
+
+.sacred,
+.quran,
+.truth,
+.quote-screen p,
+.final-screen p {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.sacred {
+  font-size: clamp(2rem, 10vw, 5rem);
+  line-height: 1.65;
+  color: #fff9ec;
+}
+
+.quran {
+  font-size: clamp(1.45rem, 6.8vw, 3.5rem);
+  line-height: 1.85;
+}
+
+.truth,
+.role,
+.eyebrow {
+  color: var(--gold);
+  font-size: .92rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  color: #fff9ec;
+}
+
+h1 {
+  font-size: clamp(2.3rem, 10vw, 5.2rem);
+  line-height: 1.25;
+}
+
+h2 {
+  font-size: clamp(2.4rem, 12vw, 5.8rem);
+  line-height: 1.1;
+}
+
+.invitation p,
+.date-screen p,
+.time-screen p,
+.venue-screen p,
+.info-screen p {
+  font-size: clamp(1.15rem, 4.8vw, 2rem);
+  line-height: 1.9;
+}
+
+.ornament {
+  width: 108px;
+  height: 108px;
+  margin: 0 auto 28px;
+  border: 1px solid rgba(215, 180, 106, .62);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(255, 248, 234, .9) 0 3px, transparent 4px),
+    conic-gradient(from 0deg, transparent, rgba(215, 180, 106, .85), transparent 28%);
+}
+
+.name-screen h2 {
+  margin-top: 18px;
+  text-shadow: 0 10px 44px rgba(215, 180, 106, .22);
+}
+
+.separator-screen span {
+  width: 150px;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 248, 234, .34);
+  box-shadow: inset 0 0 40px rgba(215, 180, 106, .16), 0 0 60px rgba(5, 91, 155, .34);
+  color: var(--gold);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 5rem;
+}
+
+.quote-screen p {
+  font-size: clamp(2rem, 10vw, 5rem);
+  line-height: 1.5;
+}
+
+.countdown {
+  direction: ltr;
+  width: min(92vw, 760px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.countdown div {
+  min-height: 138px;
+  display: grid;
+  place-items: center;
+  padding: 18px 10px;
+  border: 1px solid rgba(255, 248, 234, .22);
+  background: rgba(255, 248, 234, .06);
+  backdrop-filter: blur(18px);
+}
+
+.countdown strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.4rem, 13vw, 5rem);
+  line-height: 1;
+  color: #fff;
+}
+
+.countdown span {
+  color: var(--gold);
+  font-size: .75rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.today {
+  display: none;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.2rem, 11vw, 5rem);
+}
+
+.countdown.done {
+  display: none;
+}
+
+.today.show {
+  display: block;
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 22px;
+  border: 1px solid rgba(215, 180, 106, .72);
+  color: var(--cream);
+  text-decoration: none;
+  background: linear-gradient(135deg, rgba(215, 180, 106, .2), rgba(5, 91, 155, .22));
+  box-shadow: 0 18px 42px rgba(0, 0, 0, .2);
+}
+
+.program {
+  list-style: none;
+  padding: 0;
+  margin: 34px 0 0;
+  width: min(90vw, 580px);
+}
+
+.program li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(255, 248, 234, .2);
+  font-size: clamp(1.08rem, 4.5vw, 1.6rem);
+}
+
+.program time {
+  direction: ltr;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  width: min(88vw, 430px);
+  margin-top: 34px;
+}
+
+.info-screen p {
+  margin: 14px 0;
+}
+
+.final-screen p {
+  position: absolute;
+  inset-inline: 22px;
+  bottom: 11vh;
+  margin: 0 auto;
+  z-index: 2;
+  max-width: 720px;
+  text-align: center;
+  font-size: clamp(1.8rem, 8vw, 4rem);
+  line-height: 1.45;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, .62);
+}
+
+.petals {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 30;
+}
+
+.petal {
+  position: absolute;
+  top: -40px;
+  width: 16px;
+  height: 10px;
+  border-radius: 80% 0 80% 0;
+  background: rgba(255, 248, 234, .92);
+  box-shadow: 0 0 14px rgba(255, 248, 234, .5);
+  animation: fall var(--duration) linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translate3d(var(--drift), 110vh, 0) rotate(520deg);
+    opacity: .2;
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 900ms ease, transform 900ms ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (min-width: 760px) {
+  .screen {
+    padding-inline: 8vw;
+  }
+
+  .countdown {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: min(760px, 80vw);
+  }
+
+  .door-stage {
+    background-size: min(620px, 100vw) auto;
+    background-color: #071526;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
